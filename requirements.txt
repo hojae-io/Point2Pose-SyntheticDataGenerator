@@ -1,0 +1,15 @@
+# Extra Python dependencies for Point2Pose-SyntheticDataGenerator.
+#
+# NOTE: Isaac Sim and Isaac Lab are NOT listed here. They are installed
+# separately into the conda environment (see README.md), because they pull in
+# a large, CUDA-specific stack via NVIDIA's package index. torch/numpy are
+# provided by the Isaac Sim install; the packages below are the additional
+# ones these scripts import directly.
+
+# IMPORTANT: keep numpy < 2 — Isaac Sim 5.1 (isaacsim-kernel) pins numpy==1.26.0.
+# Installing opencv/trimesh without this constraint pulls numpy 2.x and breaks Isaac Sim.
+numpy<2        # constrained by isaacsim-kernel (==1.26.0)
+trimesh        # oriented bounding boxes for YCB meshes (ycb_datasets.py)
+opencv-python  # depth image / video writing (utils.py)
+pillow         # RGB image saving (utils.py)
+h5py           # required by Isaac Lab's isaaclab_tasks extension (auto-loaded at app startup)

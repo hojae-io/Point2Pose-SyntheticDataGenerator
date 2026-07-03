@@ -1,0 +1,26 @@
+# YCB assets are large (~4 GB) and are not tracked in git.
+# See README.md for how to obtain / place them under datasets/.
+datasets/ycb/
+datasets/ycb_original/
+datasets/YCB_Video_Models/
+
+# Generated outputs
+logs/
+screenshots/
+outputs/
+*.mp4
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+dist/
+
+# Environments / editors
+.venv/
+.env
+.vscode/
+.idea/
+.DS_Store
